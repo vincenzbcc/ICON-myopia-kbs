@@ -1,0 +1,29 @@
+Study_ID,Subgroup_Label,Data_Kind,Period_Start,Period_End,Year,Region,Age_Group,Prevalence_Pct,Cycloplegia
+PMID_20008719,overall,observed,1971,1972,1972.0,United States (NHANES),12-54,25.0,no
+PMID_20008719,ethnicity_black,observed_subgroup,1971,1972,1972.0,"United States (NHANES, Black)",12-54,13.0,no
+PMID_20008719,ethnicity_white,observed_subgroup,1971,1972,1972.0,"United States (NHANES, White)",12-54,26.3,no
+PMID_39317432,overall,observed_pooled,1990,1990,1990.0,Global (50 countries),children_adolescents,24.32,mixed
+PMID_26875007,overall,observed_baseline,2000,2000,2000.0,Global,all,22.9,mixed
+PMID_21185080,overall_age44_noncycloplegic,cohort_observed,1958,2002,2002.0,United Kingdom (1958 British cohort),44,49.0,no
+PMID_20008719,overall,observed,1999,2004,2004.0,United States (NHANES),12-54,41.6,no
+PMID_20008719,ethnicity_black,observed_subgroup,1999,2004,2004.0,"United States (NHANES, Black)",12-54,33.5,no
+PMID_20008719,ethnicity_white,observed_subgroup,1999,2004,2004.0,"United States (NHANES, White)",12-54,43.0,no
+PMID_35045072,birth_cohort_1939_1944,cohort_reconstructed,1939-1944 (birth cohort; UKB rec),2010 (UKB baseline approx; verify exact),2010.0,United Kingdom (UK Biobank),40-69,20.0,no
+PMID_35045072,birth_cohort_1965_1970,cohort_reconstructed,1965-1970 (birth cohort; UKB rec),2010 (UKB baseline approx; verify exact),2010.0,United Kingdom (UK Biobank),40-69,29.2,no
+PMID_25983215,overall,cohort_reconstructed,1990,2013,2013.0,Europe (E3 Consortium),adults (median 44-78),17.8,no
+PMID_25983215,overall,cohort_reconstructed,1990,2013,2013.0,Europe (E3 Consortium),adults (median 44-78),23.5,no
+PMID_25983215,edu_higher,observed_subgroup,1990,2013,2013.0,Europe (E3 Consortium),adults (age-standardized),36.6,no
+PMID_25983215,edu_primary,observed_subgroup,1990,2013,2013.0,Europe (E3 Consortium),adults (age-standardized),25.4,no
+PMID_25983215,edu_secondary,observed_subgroup,1990,2013,2013.0,Europe (E3 Consortium),adults (age-standardized),29.1,no
+PMID_40672053,overall,observed_pooled,2000 (searched to Jan 2024),2022 (searched to Jan 2024),2022.0,Europe (14 countries),all,23.5,mixed
+PMID_40672053,cycloplegic,observed_subgroup,2000 (searched to Jan 2024),2022 (searched to Jan 2024),2022.0,Europe (14 countries),all (6-11:5.5%; 12-17:25.2%; 18-39:24.3%),18.9,yes
+PMID_40672053,cycloplegic_age_12_17,observed_subgroup,2000 (searched to Jan 2024),2022 (searched to Jan 2024),2022.0,Europe (14 countries),12-17,25.2,yes
+PMID_40672053,cycloplegic_age_18_39,observed_subgroup,2000 (searched to Jan 2024),2022 (searched to Jan 2024),2022.0,Europe (14 countries),18-39,24.3,yes
+PMID_40672053,cycloplegic_age_6_11,observed_subgroup,2000 (searched to Jan 2024),2022 (searched to Jan 2024),2022.0,Europe (14 countries),6-11,5.5,yes
+PMID_40672053,non_cycloplegic,observed_subgroup,2000 (searched to Jan 2024),2022 (searched to Jan 2024),2022.0,Europe (14 countries),all,31.2,no
+PMID_39317432,overall,observed_pooled,2023,2023,2023.0,Global (50 countries),children_adolescents,35.81,mixed
+PMID_39317432,age_adolescents,observed_subgroup,1990,2023,2023.0,Global,adolescents,47.0,mixed
+PMID_39317432,area_urban,observed_subgroup,1990,2023,2023.0,Global (urban),children_adolescents,28.55,mixed
+PMID_39317432,edu_high_school,observed_subgroup,1990,2023,2023.0,Global,high school students,45.71,mixed
+PMID_39317432,region_east_asia,observed_subgroup,1990,2023,2023.0,East Asia,children_adolescents,35.22,mixed
+PMID_39317432,sex_female,observed_subgroup,1990,2023,2023.0,Global,children_adolescents (female),33.57,mixed

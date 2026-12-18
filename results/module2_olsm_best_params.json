@@ -1,0 +1,21 @@
+{
+  "DecisionTree": {
+    "clf__class_weight": "balanced",
+    "clf__criterion": "entropy",
+    "clf__max_depth": 3,
+    "clf__min_samples_leaf": 5
+  },
+  "LogisticRegression": {
+    "clf__C": 1.0
+  },
+  "RandomForest": {
+    "clf__class_weight": "balanced_subsample",
+    "clf__max_depth": null,
+    "clf__min_samples_leaf": 5
+  },
+  "GradientBoosting": {
+    "clf__learning_rate": 0.05,
+    "clf__max_depth": 3,
+    "clf__max_iter": 100
+  }
+}

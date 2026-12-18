@@ -1,0 +1,2 @@
+n_samples,n_features,features,myopic_n,myopic_prev_pct,missing_cells
+618,15,"['AGE', 'GENDER', 'SPHEQ', 'AL', 'ACD', 'LT', 'VCD', 'SPORTHR', 'READHR', 'COMPHR', 'STUDYHR', 'TVHR', 'DIOPTERHR', 'MOMMY', 'DADMY']",81,13.11,0

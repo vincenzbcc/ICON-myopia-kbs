@@ -1,0 +1,25 @@
+# Core
+numpy>=1.26
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+statsmodels>=0.14
+joblib>=1.4
+
+# Knowledge representation / ontology
+owlready2>=0.46
+
+# Modelli probabilistici (Modulo 3)
+pgmpy>=1.0
+networkx>=3.2
+
+# Visualizzazione / report
+matplotlib>=3.9
+seaborn>=0.13
+
+# Notebook (esperimenti)
+jupyter>=1.0
+notebook>=7.0
+
+# Opzionale: import dataset UCI (endpoint UCI non disponibile nell'ambiente)
+# ucimlrepo>=0.0.7

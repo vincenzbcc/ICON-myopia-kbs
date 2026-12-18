@@ -1,0 +1,5 @@
+model,accuracy,precision,recall,f1,roc_auc,log_loss,best_cv_roc_auc,best_params
+DecisionTree,0.8145161290322581,0.3157894736842105,0.375,0.34285714285714286,0.7210648148148149,0.764476375617273,0.8290802904345996,"{""clf__class_weight"": ""balanced"", ""clf__criterion"": ""entropy"", ""clf__max_depth"": 3, ""clf__min_samples_leaf"": 5}"
+LogisticRegression,0.8225806451612904,0.375,0.5625,0.45,0.8258101851851851,0.3902866356104721,0.8834157634431232,"{""clf__C"": 1.0}"
+RandomForest,0.8629032258064516,0.45454545454545453,0.3125,0.37037037037037035,0.7789351851851852,0.3571258113214415,0.8426854677470272,"{""clf__class_weight"": ""balanced_subsample"", ""clf__max_depth"": null, ""clf__min_samples_leaf"": 5}"
+GradientBoosting,0.8145161290322581,0.34782608695652173,0.5,0.41025641025641024,0.7922453703703703,0.3832161566422093,0.8532147742818058,"{""clf__learning_rate"": 0.05, ""clf__max_depth"": 3, ""clf__max_iter"": 100}"

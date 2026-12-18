@@ -1,0 +1,53 @@
+{
+  "source_dataset": "OLSM (Kaggle: mscgeorges/myopia-study)",
+  "n_rows": 618,
+  "features": [
+    "AGE",
+    "GENDER",
+    "SPHEQ_low",
+    "AL_high",
+    "SPORTHR_low",
+    "DIOPTERHR_high",
+    "TVHR_high",
+    "STUDYHR_high",
+    "MOMMY",
+    "DADMY"
+  ],
+  "target": "MYOPIC",
+  "target_state_myopic": "1",
+  "state_labels": {
+    "0": "no / basso",
+    "1": "si / alto"
+  },
+  "thresholds": {
+    "AGE": {
+      "rule": ">= 7 anni",
+      "value": 7
+    },
+    "SPHEQ_low": {
+      "rule": "< 0.75 D",
+      "value": 0.75
+    },
+    "AL_high": {
+      "rule": ">= mediana",
+      "value": 22.465
+    },
+    "SPORTHR_low": {
+      "rule": "< mediana (basso tempo all'aperto)",
+      "value": 10.0
+    },
+    "DIOPTERHR_high": {
+      "rule": "> mediana (elevato nearwork/studio)",
+      "value": 23.0
+    },
+    "TVHR_high": {
+      "rule": "> mediana (elevato screen time)",
+      "value": 8.0
+    },
+    "STUDYHR_high": {
+      "rule": "> mediana (proxy educazione/studio intenso)",
+      "value": 1.0
+    }
+  },
+  "myopic_prevalence_pct": 13.11
+}

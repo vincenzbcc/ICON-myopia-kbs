@@ -1,0 +1,1031 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://uniba.icon.org/myopia-kbs.owl"
+         xmlns="http://uniba.icon.org/myopia-kbs.owl#">
+
+<owl:Ontology rdf:about="http://uniba.icon.org/myopia-kbs.owl"/>
+
+<owl:ObjectProperty rdf:about="#riportaOsservazione">
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="#OsservazioneEpidemiologica"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#usaProtocollo">
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="#ProtocolloRefrattivo"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#riguardaArea">
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="#AreaGeografica"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#haPMID">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haDOI">
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haAnnoPubblicazione">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haPMCID">
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haErratum">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#boolean"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haTitolo">
+  <rdfs:domain rdf:resource="#StudioScientifico"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haEtichettaSottogruppo">
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haPrevalenzaPct">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haSogliaDiottrica">
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haCoorteNascita">
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haStatoVerifica">
+  <rdfs:domain rdf:resource="#OsservazioneEpidemiologica"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haForzaEvidenzaCausale">
+  <rdfs:domain rdf:resource="#FattoreDiRischio"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#haRiferimentoEsterno">
+  <rdfs:domain rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#CondizioneOculare">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ErroreRefrattivo">
+  <rdfs:subClassOf rdf:resource="#CondizioneOculare"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Miopia">
+  <rdfs:subClassOf rdf:resource="#ErroreRefrattivo"/>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#haRiferimentoEsterno"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://id.nlm.nih.gov/mesh/D009216</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:subClassOf>
+    <owl:Restriction>
+      <owl:onProperty rdf:resource="#haRiferimentoEsterno"/>
+      <owl:hasValue rdf:datatype="http://www.w3.org/2001/XMLSchema#string">http://purl.obolibrary.org/obo/DOID_11830</owl:hasValue>
+    </owl:Restriction>
+  </rdfs:subClassOf>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Allineata a Disease Ontology http://purl.obolibrary.org/obo/DOID_11830 (DOID:11830) e MeSH http://id.nlm.nih.gov/mesh/D009216 (D009216).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#PreMiopia">
+  <rdfs:subClassOf rdf:resource="#ErroreRefrattivo"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaAssiale">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaRefrattiva">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaSecondaria">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaBassa">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaModerata">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaElevata">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Soglia consenso IMI &lt;= -6.00 D (Holden 2016 usa &lt;= -5.00 D).</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#MiopiaPatologica">
+  <rdfs:subClassOf rdf:resource="#Miopia"/>
+  <rdfs:comment rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Definita da alterazioni strutturali retiniche/coroideali (Flitcroft 2019), non solo da diottrie.</rdfs:comment>
+</owl:Class>
+
+<owl:Class rdf:about="#StudioScientifico">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#MetaAnalisi">
+  <rdfs:subClassOf rdf:resource="#StudioScientifico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StudioCoorte">
+  <rdfs:subClassOf rdf:resource="#StudioScientifico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#StudioTrasversale">
+  <rdfs:subClassOf rdf:resource="#StudioScientifico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ConsensoClinico">
+  <rdfs:subClassOf rdf:resource="#StudioScientifico"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OsservazioneEpidemiologica">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OsservazionePrevalenza">
+  <rdfs:subClassOf rdf:resource="#OsservazioneEpidemiologica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OsservazioneIncidenza">
+  <rdfs:subClassOf rdf:resource="#OsservazioneEpidemiologica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OsservazioneProiezione">
+  <rdfs:subClassOf rdf:resource="#OsservazioneEpidemiologica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#OsservazioneBurdenVisivo">
+  <rdfs:subClassOf rdf:resource="#OsservazioneEpidemiologica"/>
+</owl:Class>
+
+<owl:Class rdf:about="#ProtocolloRefrattivo">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RefrazioneCicloplegica">
+  <rdfs:subClassOf rdf:resource="#ProtocolloRefrattivo"/>
+</owl:Class>
+
+<owl:Class rdf:about="#RefrazioneNonCicloplegica">
+  <rdfs:subClassOf rdf:resource="#ProtocolloRefrattivo"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AlgoritmoLensometriaVA">
+  <rdfs:subClassOf rdf:resource="#ProtocolloRefrattivo"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FattoreDiRischio">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FattoreProtettivo">
+  <rdfs:subClassOf rdf:resource="#FattoreDiRischio"/>
+</owl:Class>
+
+<owl:Class rdf:about="#AreaGeografica">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#CriterioClinico">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Protocollo_Cicloplegico">
+  <rdf:type rdf:resource="#RefrazioneCicloplegica"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Protocollo_NonCicloplegico">
+  <rdf:type rdf:resource="#RefrazioneNonCicloplegica"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Protocollo_Algoritmo_Lensometria_VA">
+  <rdf:type rdf:resource="#AlgoritmoLensometriaVA"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Alta_Pressione_Educativa">
+  <rdf:type rdf:resource="#FattoreDiRischio"/>
+  <haForzaEvidenzaCausale rdf:datatype="http://www.w3.org/2001/XMLSchema#string">STRONG_CAUSAL_MENDELIAN_RANDOMIZATION (PMID:33909035)</haForzaEvidenzaCausale>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tempo_All_Aperto">
+  <rdf:type rdf:resource="#FattoreProtettivo"/>
+  <haForzaEvidenzaCausale rdf:datatype="http://www.w3.org/2001/XMLSchema#string">STRONG_PROTECTIVE_CAUSAL_RCT (PMID:33909035)</haForzaEvidenzaCausale>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Near_Work">
+  <rdf:type rdf:resource="#FattoreDiRischio"/>
+  <haForzaEvidenzaCausale rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WEAK_INCONSISTENT_META_ANALYSIS (PMID:33909035)</haForzaEvidenzaCausale>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Screen_Time">
+  <rdf:type rdf:resource="#FattoreDiRischio"/>
+  <haForzaEvidenzaCausale rdf:datatype="http://www.w3.org/2001/XMLSchema#string">WEAK_INCONSISTENT (PMID:33909035)</haForzaEvidenzaCausale>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Soglia_Progressione_Refrattiva_0_50_D_Anno">
+  <rdf:type rdf:resource="#CriterioClinico"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Soglia_Allungamento_Assiale_0_20_mm_Anno">
+  <rdf:type rdf:resource="#CriterioClinico"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Monitoraggio_Cicloplegico_6_Mesi">
+  <rdf:type rdf:resource="#CriterioClinico"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_10440246">
+  <rdf:type rdf:resource="#StudioCoorte"/>
+  <riportaOsservazione rdf:resource="#Obs_00_PMID_10440246_olsm_baseline_nonmyopes"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">10440246</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1999</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ocular predictors of the onset of juvenile myopia</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_20008719">
+  <rdf:type rdf:resource="#StudioTrasversale"/>
+  <riportaOsservazione rdf:resource="#Obs_01_PMID_20008719_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_02_PMID_20008719_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_03_PMID_20008719_ethnicity_black"/>
+  <riportaOsservazione rdf:resource="#Obs_04_PMID_20008719_ethnicity_black"/>
+  <riportaOsservazione rdf:resource="#Obs_05_PMID_20008719_ethnicity_white"/>
+  <riportaOsservazione rdf:resource="#Obs_06_PMID_20008719_ethnicity_white"/>
+  <riportaOsservazione rdf:resource="#Obs_07_PMID_20008719_severity_mild_gt__2_0D"/>
+  <riportaOsservazione rdf:resource="#Obs_08_PMID_20008719_severity_mild_gt__2_0D"/>
+  <riportaOsservazione rdf:resource="#Obs_09_PMID_20008719_severity_mod__2_0_to__7_9D"/>
+  <riportaOsservazione rdf:resource="#Obs_10_PMID_20008719_severity_mod__2_0_to__7_9D"/>
+  <riportaOsservazione rdf:resource="#Obs_11_PMID_20008719_severity_severe_le__7_9D"/>
+  <riportaOsservazione rdf:resource="#Obs_12_PMID_20008719_severity_severe_le__7_9D"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">20008719</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Increased prevalence of myopia in the United States between 1971-1972 and 1999-2004</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1001/archophthalmol.2009.303</haDOI>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_21185080">
+  <rdf:type rdf:resource="#StudioCoorte"/>
+  <riportaOsservazione rdf:resource="#Obs_13_PMID_21185080_overall_age44_noncycloplegic"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">21185080</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Myopia over the lifecourse: prevalence and early life influences in the 1958 British birth cohort</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.ophtha.2010.09.025</haDOI>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_25983215">
+  <rdf:type rdf:resource="#MetaAnalisi"/>
+  <riportaOsservazione rdf:resource="#Obs_14_PMID_25983215_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_15_PMID_25983215_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_16_PMID_25983215_edu_higher"/>
+  <riportaOsservazione rdf:resource="#Obs_17_PMID_25983215_edu_primary"/>
+  <riportaOsservazione rdf:resource="#Obs_18_PMID_25983215_edu_secondary"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">25983215</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Increasing Prevalence of Myopia in Europe and the Impact of Education</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.ophtha.2015.03.018</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC4504030</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_26875007">
+  <rdf:type rdf:resource="#MetaAnalisi"/>
+  <riportaOsservazione rdf:resource="#Obs_19_PMID_26875007_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_20_PMID_26875007_overall"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">26875007</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2016</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global Prevalence of Myopia and High Myopia and Temporal Trends from 2000 through 2050</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.ophtha.2016.01.006</haDOI>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_30817826">
+  <rdf:type rdf:resource="#ConsensoClinico"/>
+  <riportaOsservazione rdf:resource="#Obs_21_PMID_30817826_overall"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">30817826</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IMI - Defining and Classifying Myopia: A Proposed Set of Standards for Clinical and Epidemiologic Studies</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1167/iovs.18-25957</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC6735818</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_33275949">
+  <rdf:type rdf:resource="#StudioScientifico"/>
+  <riportaOsservazione rdf:resource="#Obs_22_PMID_33275949_adults_50plus_avoidable_VI_and_MSVI"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33275949</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2021</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Causes of blindness and vision impairment in 2020 and trends over 30 years, and prevalence of avoidable blindness in relation to VISION 2020: the Right to Sight: an analysis for the Global Burden of Disease Study</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/S2214-109X(20)30489-7</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC7820391</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_33909035">
+  <rdf:type rdf:resource="#ConsensoClinico"/>
+  <riportaOsservazione rdf:resource="#Obs_23_PMID_33909035_overall"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33909035</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2021</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">IMI Risk Factors for Myopia</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1167/iovs.62.5.3</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC8083079</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_35045072">
+  <rdf:type rdf:resource="#StudioCoorte"/>
+  <riportaOsservazione rdf:resource="#Obs_24_PMID_35045072_birth_cohort_1939_1944"/>
+  <riportaOsservazione rdf:resource="#Obs_25_PMID_35045072_birth_cohort_1965_1970"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">35045072</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Temporal trends in frequency, type and severity of myopia and associations with key environmental risk factors in the UK: Findings from the UK Biobank Study</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1371/journal.pone.0260993</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC8769366</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_39882636">
+  <rdf:type rdf:resource="#StudioScientifico"/>
+  <riportaOsservazione rdf:resource="#Obs_35_PMID_39882636_2050_cited_2016_projection"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">39882636</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Growing Pains: The Incidence and Prevalence of Myopia from 1950 to 2050</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1080/2576117X.2024.2387379</haDOI>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_39317432">
+  <rdf:type rdf:resource="#MetaAnalisi"/>
+  <riportaOsservazione rdf:resource="#Obs_26_PMID_39317432_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_27_PMID_39317432_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_28_PMID_39317432_age_adolescents"/>
+  <riportaOsservazione rdf:resource="#Obs_29_PMID_39317432_area_urban"/>
+  <riportaOsservazione rdf:resource="#Obs_30_PMID_39317432_edu_high_school"/>
+  <riportaOsservazione rdf:resource="#Obs_31_PMID_39317432_region_east_asia"/>
+  <riportaOsservazione rdf:resource="#Obs_32_PMID_39317432_sex_female"/>
+  <riportaOsservazione rdf:resource="#Obs_33_PMID_39317432_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_34_PMID_39317432_overall"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">39317432</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global prevalence, trend and projection of myopia in children and adolescents from 1990 to 2050: a comprehensive systematic review and meta-analysis</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1136/bjo-2024-325427</haDOI>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_40672053">
+  <rdf:type rdf:resource="#MetaAnalisi"/>
+  <riportaOsservazione rdf:resource="#Obs_36_PMID_40672053_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_37_PMID_40672053_cycloplegic"/>
+  <riportaOsservazione rdf:resource="#Obs_38_PMID_40672053_cycloplegic_age_12_17"/>
+  <riportaOsservazione rdf:resource="#Obs_39_PMID_40672053_cycloplegic_age_18_39"/>
+  <riportaOsservazione rdf:resource="#Obs_40_PMID_40672053_cycloplegic_age_6_11"/>
+  <riportaOsservazione rdf:resource="#Obs_41_PMID_40672053_non_cycloplegic"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">40672053</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2025</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Prevalence of myopia in Europe: a systematic review and meta-analysis of data from 14 countries</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1016/j.lanepe.2025.101319</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC12266183</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_41420781">
+  <rdf:type rdf:resource="#MetaAnalisi"/>
+  <riportaOsservazione rdf:resource="#Obs_42_PMID_41420781_overall"/>
+  <riportaOsservazione rdf:resource="#Obs_43_PMID_41420781_area_rural"/>
+  <riportaOsservazione rdf:resource="#Obs_44_PMID_41420781_area_urban"/>
+  <riportaOsservazione rdf:resource="#Obs_45_PMID_41420781_region_east_europe"/>
+  <riportaOsservazione rdf:resource="#Obs_46_PMID_41420781_region_north_europe"/>
+  <riportaOsservazione rdf:resource="#Obs_47_PMID_41420781_region_south_europe"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">41420781</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Analysing myopia in Europe: A comprehensive meta-analysis</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1007/s00417-025-07078-z</haDOI>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#PMID_42059905">
+  <rdf:type rdf:resource="#ConsensoClinico"/>
+  <riportaOsservazione rdf:resource="#Obs_48_PMID_42059905_overall"/>
+  <haPMID rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">42059905</haPMID>
+  <haAnnoPubblicazione rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2026</haAnnoPubblicazione>
+  <haTitolo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Italian consensus on pediatric myopia: findings from a three-round modified delphi study</haTitolo>
+  <haErratum rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</haErratum>
+  <haDOI rdf:datatype="http://www.w3.org/2001/XMLSchema#string">10.1007/s00417-026-07246-9</haDOI>
+  <haPMCID rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PMC13635050</haPMCID>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_00_PMID_10440246_olsm_baseline_nonmyopes">
+  <rdf:type rdf:resource="#OsservazioneIncidenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Cicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_OLSM"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">olsm_baseline_nonmyopes</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75 (both meridians OD)</haSogliaDiottrica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_United_States_OLSM">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">United States (OLSM)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_01_PMID_20008719_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Algoritmo_Lensometria_VA"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm (lensometry/VA/retinoscopy)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_United_States_NHANES">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">United States (NHANES)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_02_PMID_20008719_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Algoritmo_Lensometria_VA"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm (lensometry/VA/retinoscopy)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">41.6</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_03_PMID_20008719_ethnicity_black">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Algoritmo_Lensometria_VA"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES_Black"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ethnicity_black</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm (lensometry/VA/retinoscopy)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_United_States_NHANES_Black">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">United States (NHANES, Black)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_04_PMID_20008719_ethnicity_black">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Algoritmo_Lensometria_VA"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES_Black"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ethnicity_black</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm (lensometry/VA/retinoscopy)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">33.5</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_05_PMID_20008719_ethnicity_white">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Algoritmo_Lensometria_VA"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES_White"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ethnicity_white</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm (lensometry/VA/retinoscopy)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">26.3</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_United_States_NHANES_White">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">United States (NHANES, White)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_06_PMID_20008719_ethnicity_white">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Algoritmo_Lensometria_VA"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES_White"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">ethnicity_white</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">algorithm (lensometry/VA/retinoscopy)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">43.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_07_PMID_20008719_severity_mild_gt__2_0D">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">severity_mild_gt_-2.0D</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&gt;-2.00 (mild)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">13.4</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_08_PMID_20008719_severity_mild_gt__2_0D">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">severity_mild_gt_-2.0D</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&gt;-2.00 (mild)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.5</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_09_PMID_20008719_severity_mod__2_0_to__7_9D">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">severity_mod_-2.0_to_-7.9D</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-2.00 to &gt;-7.90 (moderate)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">11.4</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_10_PMID_20008719_severity_mod__2_0_to__7_9D">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">severity_mod_-2.0_to_-7.9D</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-2.00 to &gt;-7.90 (moderate)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.4</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_11_PMID_20008719_severity_severe_le__7_9D">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">severity_severe_le_-7.9D</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&lt;=-7.90 (severe)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.2</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_12_PMID_20008719_severity_severe_le__7_9D">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_States_NHANES"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">severity_severe_le_-7.9D</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_n_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">&lt;=-7.90 (severe)</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1.6</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_13_PMID_21185080_overall_age44_noncycloplegic">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_Kingdom_1958_British_cohort"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall_age44_noncycloplegic</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_ci_and_severe_pct</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1958</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">49.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_United_Kingdom_1958_British_cohort">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">United Kingdom (1958 British cohort)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_14_PMID_25983215_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_E3_Consortium"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1910-1939</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">17.8</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Europe_E3_Consortium">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Europe (E3 Consortium)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_15_PMID_25983215_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_E3_Consortium"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1940-1979</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">23.5</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_16_PMID_25983215_edu_higher">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_E3_Consortium"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">edu_higher</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all cohorts</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">36.6</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_17_PMID_25983215_edu_primary">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_E3_Consortium"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">edu_primary</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all cohorts</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.4</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_18_PMID_25983215_edu_secondary">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_E3_Consortium"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">edu_secondary</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.75</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">all cohorts</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">29.1</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_19_PMID_26875007_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.50</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.9</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Global">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_20_PMID_26875007_overall">
+  <rdf:type rdf:resource="#OsservazioneProiezione"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.50</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">49.8</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_21_PMID_30817826_overall">
+  <rdf:type rdf:resource="#OsservazioneEpidemiologica"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.50</haSogliaDiottrica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_22_PMID_33275949_adults_50plus_avoidable_VI_and_MSVI">
+  <rdf:type rdf:resource="#OsservazioneBurdenVisivo"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">adults_50plus_avoidable_VI_and_MSVI</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_typo_and_erratum_flagged</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">N/A (VA &lt;6/18 to 3/60 MSVI; &lt;3/60 blindness)</haSogliaDiottrica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_23_PMID_33909035_overall">
+  <rdf:type rdf:resource="#OsservazioneEpidemiologica"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract</haStatoVerifica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_24_PMID_35045072_birth_cohort_1939_1944">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_Kingdom_UK_Biobank"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">birth_cohort_1939_1944</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_5yr_bands_in_pmc</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-1.00</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1939-1944</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_United_Kingdom_UK_Biobank">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">United Kingdom (UK Biobank)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_25_PMID_35045072_birth_cohort_1965_1970">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_United_Kingdom_UK_Biobank"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">birth_cohort_1965_1970</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_5yr_bands_in_pmc</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-1.00</haSogliaDiottrica>
+  <haCoorteNascita rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1965-1970</haCoorteNascita>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">29.2</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_26_PMID_39317432_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global_50_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.32</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Global_50_countries">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global (50 countries)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_27_PMID_39317432_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global_50_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">35.81</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_28_PMID_39317432_age_adolescents">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">age_adolescents</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">47.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_29_PMID_39317432_area_urban">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global_urban"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">area_urban</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.55</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Global_urban">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Global (urban)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_30_PMID_39317432_edu_high_school">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">edu_high_school</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">45.71</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_31_PMID_39317432_region_east_asia">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_East_Asia"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">region_east_asia</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">35.22</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_East_Asia">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">East Asia</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_32_PMID_39317432_sex_female">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">sex_female</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">33.57</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_33_PMID_39317432_overall">
+  <rdf:type rdf:resource="#OsservazioneProiezione"/>
+  <riguardaArea rdf:resource="#Area_Global_50_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">36.59</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_34_PMID_39317432_overall">
+  <rdf:type rdf:resource="#OsservazioneProiezione"/>
+  <riguardaArea rdf:resource="#Area_Global_50_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">39.8</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_35_PMID_39882636_2050_cited_2016_projection">
+  <rdf:type rdf:resource="#OsservazioneProiezione"/>
+  <riguardaArea rdf:resource="#Area_Global"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">2050_cited_2016_projection</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_fulltext_1950_needed</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">-0.50 to -5.75</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">50.0</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_36_PMID_40672053_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Europe_14_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">23.5</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Europe_14_countries">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Europe (14 countries)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_37_PMID_40672053_cycloplegic">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Cicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_14_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cycloplegic</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_k_and_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">18.9</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_38_PMID_40672053_cycloplegic_age_12_17">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Cicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_14_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cycloplegic_age_12_17</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_k_and_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.2</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_39_PMID_40672053_cycloplegic_age_18_39">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Cicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_14_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cycloplegic_age_18_39</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_k_and_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.3</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_40_PMID_40672053_cycloplegic_age_6_11">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_Cicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_14_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">cycloplegic_age_6_11</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_k_and_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">5.5</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_41_PMID_40672053_non_cycloplegic">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <usaProtocollo rdf:resource="#Protocollo_NonCicloplegico"/>
+  <riguardaArea rdf:resource="#Area_Europe_14_countries"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">non_cycloplegic</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_k_and_threshold_in_fulltext</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">31.2</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_42_PMID_41420781_overall">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Europe"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">24.88</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Europe">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Europe</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_43_PMID_41420781_area_rural">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Europe_rural"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">area_rural</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">26.96</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Europe_rural">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Europe (rural)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_44_PMID_41420781_area_urban">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Europe_urban"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">area_urban</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.88</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Europe_urban">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Europe (urban)</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_45_PMID_41420781_region_east_europe">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Eastern_Europe"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">region_east_europe</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">22.66</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Eastern_Europe">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Eastern Europe</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_46_PMID_41420781_region_north_europe">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Northern_Europe"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">region_north_europe</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.97</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Northern_Europe">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Northern Europe</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_47_PMID_41420781_region_south_europe">
+  <rdf:type rdf:resource="#OsservazionePrevalenza"/>
+  <riguardaArea rdf:resource="#Area_Southern_Europe"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">region_south_europe</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_check_erratum</haStatoVerifica>
+  <haSogliaDiottrica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">[DA VERIFICARE]</haSogliaDiottrica>
+  <haPrevalenzaPct rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">23.58</haPrevalenzaPct>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Southern_Europe">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Southern Europe</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Obs_48_PMID_42059905_overall">
+  <rdf:type rdf:resource="#OsservazioneEpidemiologica"/>
+  <riguardaArea rdf:resource="#Area_Italy"/>
+  <haEtichettaSottogruppo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">overall</haEtichettaSottogruppo>
+  <haStatoVerifica rdf:datatype="http://www.w3.org/2001/XMLSchema#string">verified_abstract_read_pmc_for_all_53</haStatoVerifica>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Area_Italy">
+  <rdf:type rdf:resource="#AreaGeografica"/>
+  <rdfs:label rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Italy</rdfs:label>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#RefrazioneCicloplegica"/>
+    <rdf:Description rdf:about="#RefrazioneNonCicloplegica"/>
+    <rdf:Description rdf:about="#AlgoritmoLensometriaVA"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#OsservazionePrevalenza"/>
+    <rdf:Description rdf:about="#OsservazioneIncidenza"/>
+    <rdf:Description rdf:about="#OsservazioneBurdenVisivo"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

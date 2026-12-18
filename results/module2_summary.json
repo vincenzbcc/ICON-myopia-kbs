@@ -1,0 +1,122 @@
+{
+  "olsm_eda": {
+    "n_samples": 618,
+    "n_features": 15,
+    "features": [
+      "AGE",
+      "GENDER",
+      "SPHEQ",
+      "AL",
+      "ACD",
+      "LT",
+      "VCD",
+      "SPORTHR",
+      "READHR",
+      "COMPHR",
+      "STUDYHR",
+      "TVHR",
+      "DIOPTERHR",
+      "MOMMY",
+      "DADMY"
+    ],
+    "myopic_n": 81,
+    "myopic_prev_pct": 13.11,
+    "missing_cells": 0
+  },
+  "olsm_test": {
+    "DecisionTree": {
+      "accuracy": 0.8145,
+      "precision": 0.3158,
+      "recall": 0.375,
+      "f1": 0.3429,
+      "roc_auc": 0.7211,
+      "log_loss": 0.7645
+    },
+    "LogisticRegression": {
+      "accuracy": 0.8226,
+      "precision": 0.375,
+      "recall": 0.5625,
+      "f1": 0.45,
+      "roc_auc": 0.8258,
+      "log_loss": 0.3903
+    },
+    "RandomForest": {
+      "accuracy": 0.8629,
+      "precision": 0.4545,
+      "recall": 0.3125,
+      "f1": 0.3704,
+      "roc_auc": 0.7789,
+      "log_loss": 0.3571
+    },
+    "GradientBoosting": {
+      "accuracy": 0.8145,
+      "precision": 0.3478,
+      "recall": 0.5,
+      "f1": 0.4103,
+      "roc_auc": 0.7922,
+      "log_loss": 0.3832
+    }
+  },
+  "temporal_cleaning": {
+    "start_rows": 49,
+    "prevalence_rows": 43,
+    "dropped_unparseable_period": 6,
+    "dropped_projected": 3,
+    "dropped_severity_subgroups": 6,
+    "dropped_missing_prevalence": 0,
+    "final_rows": 28,
+    "unique_years": 9,
+    "year_min": 1972,
+    "year_max": 2023
+  },
+  "temporal_results": [
+    {
+      "model": "LinearRegression",
+      "split": "random",
+      "n_train": 22,
+      "n_test": 6,
+      "year_train_max": 2023,
+      "year_test_min": 1972,
+      "year_test_max": 2023,
+      "mae": 4.6919,
+      "rmse": 5.2402,
+      "r2": 0.0486
+    },
+    {
+      "model": "RandomForestRegressor",
+      "split": "random",
+      "n_train": 22,
+      "n_test": 6,
+      "year_train_max": 2023,
+      "year_test_min": 1972,
+      "year_test_max": 2023,
+      "mae": 6.0613,
+      "rmse": 8.4608,
+      "r2": -1.4802
+    },
+    {
+      "model": "LinearRegression",
+      "split": "chronological",
+      "n_train": 16,
+      "n_test": 12,
+      "year_train_max": 2013,
+      "year_test_min": 2022,
+      "year_test_max": 2023,
+      "mae": 8.6921,
+      "rmse": 11.2555,
+      "r2": -0.0618
+    },
+    {
+      "model": "RandomForestRegressor",
+      "split": "chronological",
+      "n_train": 16,
+      "n_test": 12,
+      "year_train_max": 2013,
+      "year_test_min": 2022,
+      "year_test_max": 2023,
+      "mae": 8.9944,
+      "rmse": 11.5247,
+      "r2": -0.1132
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "n_samples": 618,
+  "cluster_features": [
+    "AGE",
+    "GENDER",
+    "SPHEQ",
+    "AL",
+    "ACD",
+    "LT",
+    "VCD",
+    "SPORTHR",
+    "READHR",
+    "COMPHR",
+    "STUDYHR",
+    "TVHR",
+    "DIOPTERHR",
+    "MOMMY",
+    "DADMY"
+  ],
+  "kmeans_best_k_silhouette": 2,
+  "kmeans_best_silhouette": 0.12619978537419685,
+  "kmeans_inertia_at_best_k": 8071.468457787199,
+  "kmeans_cluster_sizes": {
+    "0": 288,
+    "1": 330
+  },
+  "kmeans_myopic_pct_per_cluster": {
+    "0": 14.93,
+    "1": 11.52
+  },
+  "gmm_best_k_bic": 10,
+  "gmm_best_bic": 17187.467814217216,
+  "gmm_cluster_sizes": {
+    "0": 14,
+    "1": 44,
+    "2": 102,
+    "3": 110,
+    "4": 137,
+    "5": 37,
+    "6": 12,
+    "7": 130,
+    "8": 10,
+    "9": 22
+  },
+  "ari_kmeans_vs_gmm": 0.05832439557043453
+}

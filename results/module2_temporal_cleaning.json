@@ -1,0 +1,12 @@
+{
+  "start_rows": 49,
+  "prevalence_rows": 43,
+  "dropped_unparseable_period": 6,
+  "dropped_projected": 3,
+  "dropped_severity_subgroups": 6,
+  "dropped_missing_prevalence": 0,
+  "final_rows": 28,
+  "unique_years": 9,
+  "year_min": 1972,
+  "year_max": 2023
+}

@@ -1,0 +1,87 @@
+{
+  "csv": {
+    "metadata_rows": 14,
+    "extracted_rows": 49,
+    "metadata_rows_ok": true,
+    "extracted_rows_ok": true,
+    "study_ids_consistent": true,
+    "metric_type_counts": {
+      "incidence_and_prediction": 1,
+      "prevalence": 43,
+      "definition": 1,
+      "vision_impairment_burden": 1,
+      "risk_factor_review": 1,
+      "projection_and_overview": 1,
+      "clinical_consensus": 1
+    },
+    "errata_studies": [
+      "PMID_30817826",
+      "PMID_33275949",
+      "PMID_41420781"
+    ],
+    "errata_studies_ok": true,
+    "prevalence_rows_ok": true,
+    "da_verificare_cells": 62
+  },
+  "ontology": {
+    "owl_bytes": 63205,
+    "classes": 29,
+    "properties": 16,
+    "individuals": 92,
+    "studies": 14,
+    "observations": 49,
+    "errata_flagged": [
+      "PMID_30817826",
+      "PMID_33275949",
+      "PMID_41420781"
+    ],
+    "studies_ok": true,
+    "observations_ok": true,
+    "errata_ok": true
+  },
+  "logic": {
+    "conflict_incidence_detected": true,
+    "conflict_red_light_detected": true,
+    "abduction_trend_unconstrained": [
+      [
+        "alta_pressione_educativa"
+      ],
+      [
+        "bias_non_cicloplegico"
+      ],
+      [
+        "ridotto_tempo_aperto"
+      ]
+    ],
+    "abduction_trend_constrained": [
+      [
+        "ridotto_tempo_aperto"
+      ]
+    ],
+    "abduction_pediatric_constrained": [
+      [
+        "alta_pressione_educativa"
+      ]
+    ],
+    "clinical_rules_derived": {
+      "indicazione_avvio_trattamento": true,
+      "monitoraggio_semestrale_cicloplegico": true,
+      "terapia_prima_linea_defocus_o_atropina": true
+    },
+    "debug_false_positive_source": "BUGGY_RULE_vs_PMID_33909035",
+    "debug_false_positive_ok": true,
+    "abduction_ok": true,
+    "conflicts_ok": true,
+    "clinical_ok": true
+  },
+  "module2": {
+    "script": "src/ml_supervised/train_evaluate.py",
+    "returncode": 0,
+    "ok": true
+  },
+  "module3": {
+    "script": "src/probabilistic/bayesian_and_clustering.py",
+    "returncode": 0,
+    "ok": true
+  }
+}

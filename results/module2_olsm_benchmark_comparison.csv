@@ -1,0 +1,7 @@
+model,roc_auc_test
+DecisionTree,0.7210648148148149
+LogisticRegression,0.8258101851851851
+RandomForest,0.7789351851851852
+GradientBoosting,0.7922453703703703
+Zadnik_1999_1_feature (benchmark),0.88
+Zadnik_1999_4_features_LR (benchmark),0.893
